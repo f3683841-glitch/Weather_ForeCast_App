@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:intl/intl.dart';
 import 'package:weather_app/secrets.dart';
 
-import 'Hourly_ForeCast_Item.dart';
+import 'hourly_forecast_item.dart';
 import 'package:flutter/material.dart';
 import 'Additional_info_item.dart';
 import 'package:http/http.dart' as http;
@@ -45,12 +45,14 @@ class _WeatherAppScreenState extends State<WeatherAppScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:Color.fromARGB(255, 201, 132, 218),
-      appBar: AppBar(
+      backgroundColor:Color.fromARGB(255, 51, 18, 59) ,
+           appBar: AppBar(
         centerTitle: true,
         title: const Text(
-          "Weather App",
-          style: TextStyle(fontWeight: FontWeight.bold),
+          "Weather ForeCast App",
+          style: TextStyle(fontWeight: FontWeight.bold,
+          fontSize: 25,
+          color:Colors.black),
         ),
         actions: [
           IconButton(
@@ -119,6 +121,7 @@ class _WeatherAppScreenState extends State<WeatherAppScreen> {
                     child: Text(
                       "Search a city to view weather",
                       style: TextStyle(
+                        color: Colors.white,
                         fontSize: 18,
                       ),
                     ),
@@ -198,6 +201,7 @@ class _WeatherAppScreenState extends State<WeatherAppScreen> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 21,
+                                color:Colors.white
                               ),
                             ),
                           ),
@@ -233,23 +237,24 @@ class _WeatherAppScreenState extends State<WeatherAppScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 21,
+                            color:Colors.white
                           ),
                         ),
                         SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            AdditionalInfoItem(
+                            additionalInfoItem(
                               icon: Icons.water_drop,
                               label: 'Humidity',
                               value: currentHumidity.toString(),
                             ),
-                            AdditionalInfoItem(
+                            additionalInfoItem(
                               icon: Icons.air,
                               label: 'Wind Speed',
                               value: windSpeed.toString(),
                             ),
-                            AdditionalInfoItem(
+                            additionalInfoItem(
                               icon: Icons.beach_access,
                               label: 'Pressure',
                               value: currentPressure.toString(),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:weather_app/Weather_App_Screen.dart';
+import 'package:weather_app/weather_app_screen.dart';
 
 void main() {
   runApp(const MyApp());
